@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom';
+export default function ProductCard({ product, onAdd }) {
+ return <article className="product-card"><Link to={`/products/${product._id}`} className="product-image-wrap"><img src={product.image} alt={product.name} onError={(e) => { e.currentTarget.src='https://placehold.co/700x800/f0ece3/29483d?text=Apna+Bazaar'; }} /><span className="image-arrow"><i className="bi bi-arrow-up-right" /></span></Link><div className="product-meta"><span>{product.category}</span><span>{product.stock > 0 ? 'In stock' : 'Sold out'}</span></div><div className="d-flex justify-content-between align-items-start gap-2"><Link className="product-name" to={`/products/${product._id}`}>{product.name}</Link><strong>₹{product.price.toLocaleString('en-IN')}</strong></div>{onAdd && <button className="add-link" disabled={product.stock < 1} onClick={() => onAdd(product)}>+ Add to bag</button>}</article>;
+}

@@ -1,0 +1,7 @@
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+export default function Navbar() {
+ const { user, logout } = useAuth(); const navigate = useNavigate();
+ const signOut = () => { logout(); navigate('/'); };
+ return <nav className="navbar navbar-expand-lg market-nav"><div className="container"><Link className="navbar-brand brand-mark" to="/">apna bazaar<span>.</span></Link><button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#marketNav"><span className="navbar-toggler-icon" /></button><div className="collapse navbar-collapse" id="marketNav"><div className="navbar-nav mx-auto"><NavLink className="nav-link" to="/home">Home</NavLink><NavLink className="nav-link" to="/products">Shop all</NavLink>{user?.role === 'customer' && <NavLink className="nav-link" to="/orders">My orders</NavLink>}</div><div className="nav-actions">{!user ? <><Link className="nav-login" to="/login">Log in</Link><Link className="btn btn-dark rounded-pill px-4" to="/signup">Join us</Link></> : user.role === 'admin' ? <><Link className="nav-login" to="/admin">Dashboard</Link><button className="btn btn-outline-dark rounded-pill" onClick={signOut}>Logout</button></> : <><Link className="bag-link" to="/cart"><i className="bi bi-bag" /> Bag</Link><button className="btn btn-outline-dark rounded-pill" onClick={signOut}>Logout</button></>}</div></div></div></nav>;
+}
